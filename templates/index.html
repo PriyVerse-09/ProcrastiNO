@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Last-Minute Life Saver - AI Productivity Companion</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Application Stylesheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Background Gradient Blobs -->
+    <div class="blob blob-purple"></div>
+    <div class="blob blob-cyan"></div>
+    <div class="blob blob-pink"></div>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header glass-panel">
+            <div class="header-logo">
+                <div class="logo-icon-wrapper">
+                    <i class="fa-solid fa-kit-medical pulse-icon"></i>
+                </div>
+                <div>
+                    <h1>The Last-Minute Life Saver</h1>
+                    <p class="subtitle">AI-Powered Productivity Companion</p>
+                </div>
+            </div>
+            
+            <div class="header-widgets">
+                <div class="widget clock-widget glass-panel">
+                    <i class="fa-regular fa-clock text-cyan"></i>
+                    <span id="live-clock">--:--:--</span>
+                </div>
+                <div class="widget date-widget glass-panel">
+                    <i class="fa-regular fa-calendar text-purple"></i>
+                    <span id="live-date">Loading date...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT GRID -->
+        <main class="dashboard-grid">
+            
+            <!-- COLUMN 1: TASKS PANEL -->
+            <section class="grid-col tasks-section glass-panel">
+                <div class="panel-header">
+                    <div class="title-with-badge">
+                        <i class="fa-solid fa-list-check icon-accent text-cyan"></i>
+                        <h2>Task Dashboard</h2>
+                        <span class="count-badge" id="task-count">0</span>
+                    </div>
+                    <button class="btn btn-primary btn-sm" id="btn-open-task-modal">
+                        <i class="fa-solid fa-plus"></i> Add Task
+                    </button>
+                </div>
+
+                <div class="ai-action-bar">
+                    <button class="btn btn-ai btn-glow w-100" id="btn-ai-prioritize">
+                        <i class="fa-solid fa-brain brain-sparkle"></i>
+                        <span>Intelligently Prioritize Tasks with Gemini</span>
+                    </button>
+                </div>
+
+                <!-- Task Filter Toggles -->
+                <div class="filter-toggles">
+                    <button class="filter-tab active" data-filter="all">All</button>
+                    <button class="filter-tab" data-filter="pending">Pending</button>
+                    <button class="filter-tab" data-filter="completed">Completed</button>
+                </div>
+
+                <!-- Tasks List -->
+                <div class="scroll-container tasks-container" id="tasks-list">
+                    <!-- Tasks will be injected dynamically -->
+                    <div class="empty-state">
+                        <i class="fa-solid fa-list-check empty-icon"></i>
+                        <p>No tasks found. Add a task to start saving your schedule!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLUMN 2: RIGHT HAND SIDE (COACH + HABITS/GOALS) -->
+            <div class="grid-col right-column-layout">
+                
+                <!-- ROW 1: AI PRODUCTIVITY COACH -->
+                <section class="ai-coach-section glass-panel">
+                    <div class="panel-header">
+                        <div class="title-with-badge">
+                            <i class="fa-solid fa-wand-magic-sparkles text-purple pulse-slow"></i>
+                            <h2>Gemini Rescue Advisor</h2>
+                        </div>
+                        <button class="btn btn-secondary btn-icon-only" id="btn-refresh-recommendations" title="Refresh Recommendations">
+                            <i class="fa-solid fa-rotate"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="ai-recommendations-wrapper" id="recommendations-box">
+                        <div class="ai-recommendations-content" id="recommendations-content">
+                            <!-- AI Content will be formatted in Markdown and rendered here -->
+                            <p class="empty-recommendation">Click the refresh icon above or prioritize your tasks to load your AI coach recommendations.</p>
+                        </div>
+                        <div class="ai-loading-overlay hidden" id="ai-loading">
+                            <div class="scanner-line"></div>
+                            <div class="loading-spinner">
+                                <i class="fa-solid fa-brain fa-spin-pulse text-purple text-3xl"></i>
+                                <p>Gemini is parsing your schedules...</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ROW 2: HABITS & GOALS SPLIT -->
+                <div class="split-row">
+                    <!-- HABITS PANEL -->
+                    <section class="habits-section glass-panel">
+                        <div class="panel-header">
+                            <div class="title-with-badge">
+                                <i class="fa-solid fa-fire text-orange"></i>
+                                <h2>Habit Tracker</h2>
+                            </div>
+                        </div>
+                        
+                        <!-- Quick Add Habit -->
+                        <form class="quick-add-form" id="habit-form">
+                            <input type="text" id="habit-name-input" placeholder="New habit (e.g. Drink Water)" required>
+                            <button type="submit" class="btn btn-secondary btn-icon-only">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </form>
+
+                        <div class="scroll-container habits-container" id="habits-list">
+                            <!-- Habits will be injected dynamically -->
+                            <div class="empty-state">
+                                <p>No habits tracked yet.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- GOALS PANEL -->
+                    <section class="goals-section glass-panel">
+                        <div class="panel-header">
+                            <div class="title-with-badge">
+                                <i class="fa-solid fa-bullseye text-pink"></i>
+                                <h2>Goal Progress</h2>
+                            </div>
+                        </div>
+
+                        <!-- Quick Add Goal -->
+                        <form class="quick-add-form" id="goal-form">
+                            <input type="text" id="goal-title-input" placeholder="New goal (e.g. Finish Project)" required>
+                            <button type="submit" class="btn btn-secondary btn-icon-only">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </form>
+
+                        <div class="scroll-container goals-container" id="goals-list">
+                            <!-- Goals will be injected dynamically -->
+                            <div class="empty-state">
+                                <p>No goals tracked yet.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ADD TASK MODAL -->
+    <div class="modal-overlay hidden" id="task-modal">
+        <div class="modal-container glass-panel">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-circle-plus text-cyan mr-2"></i>Create New Task</h3>
+                <button class="btn-close-modal" id="btn-close-task-modal">&times;</button>
+            </div>
+            <form id="add-task-form" class="modal-form">
+                <div class="form-group">
+                    <label for="task-title">Task Title <span class="required">*</span></label>
+                    <input type="text" id="task-title" placeholder="What needs to get done?" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-desc">Description</label>
+                    <textarea id="task-desc" rows="3" placeholder="Add some context or links..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-6">
+                        <label for="task-deadline">Deadline</label>
+                        <input type="datetime-local" id="task-deadline">
+                    </div>
+                    <div class="form-group col-6">
+                        <label for="task-duration">Est. Duration (minutes)</label>
+                        <input type="number" id="task-duration" min="5" max="1440" value="30">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="task-category">Category</label>
+                    <select id="task-category">
+                        <option value="Work">💼 Work</option>
+                        <option value="Personal">🏡 Personal</option>
+                        <option value="Study">📚 Study / School</option>
+                        <option value="Fitness">💪 Health / Fitness</option>
+                        <option value="Other">✨ General / Other</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-task">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- UPDATE GOAL PROGRESS MODAL -->
+    <div class="modal-overlay hidden" id="goal-modal">
+        <div class="modal-container glass-panel modal-sm">
+            <div class="modal-header">
+                <h3>Update Goal Progress</h3>
+                <button class="btn-close-modal" id="btn-close-goal-modal">&times;</button>
+            </div>
+            <form id="update-goal-form" class="modal-form">
+                <input type="hidden" id="update-goal-id">
+                <div class="form-group">
+                    <label id="update-goal-label">Goal Title</label>
+                    <div class="range-slider-container">
+                        <input type="range" id="update-goal-progress" min="0" max="100" value="0" class="range-slider">
+                        <span id="slider-val">0%</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-goal-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Markdown Parser library (Marked.js) via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Application Logic -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
